@@ -1,0 +1,43 @@
+// ============================================================================
+// Nigeria CPI & Inflation Power BI Analysis — Core DAX Measures
+// Model: Star Schema (Dim_Date, Dim_Category, Dim_State + Fact Extracts)
+// Formatting convention: Custom strings (e.g., 0.00"%", 0.00" pp", 0.00)
+// ============================================================================
+
+// --- PAGE 1: NATIONAL OVERVIEW ---
+Headline YoY (%) =
+AVERAGE('National_CPI_Extract'[Headline Inflation YoY (%)])
+
+Food YoY (%) =
+AVERAGE('National_CPI_Extract'[Food Inflation YoY (%)])
+
+Core YoY (%) =
+AVERAGE('National_CPI_Extract'[Core Inflation YoY (%)])
+
+Food vs Headline Spread (pp) =
+[Food YoY (%)] - [Headline YoY (%)]
+
+Headline MoM (%) =
+AVERAGE('National_CPI_Extract'[Headline Inflation MoM (%)])
+
+Food MoM (%) =
+AVERAGE('National_CPI_Extract'[Food Inflation MoM (%)])
+
+
+// --- PAGE 2: URBAN & CATEGORY DRIVERS ---
+Avg Urban CPI =
+AVERAGE('Urban_CPI_Extract'[Urban CPI Index])
+
+Avg Rural CPI =
+AVERAGE('Rural_CPI_Extract'[Rural CPI Index])
+
+Urban vs Rural CPI Gap =
+[Avg Urban CPI] - [Avg Rural CPI]
+
+
+// --- PAGE 3: STATE-LEVEL INFLATION BREAKDOWN ---
+State All Items YoY (%) =
+AVERAGE('State_CPI_Extract'[All Items Inflation YoY(%)])
+
+State Food YoY (%) =
+AVERAGE('State_CPI_Extract'[Food Inflation YoY(%)])

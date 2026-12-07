@@ -1,0 +1,12 @@
+# Temporary Excel lock files
+~$*.xlsx
+~$*.xls
+~*
+
+# Environment and local secrets
+.env
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
